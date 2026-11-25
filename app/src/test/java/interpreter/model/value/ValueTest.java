@@ -7,6 +7,7 @@ import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.type.BoolType;
 import interpreter.model.type.IntType;
+import interpreter.model.type.RefType;
 import interpreter.model.type.StringType;
 import org.junit.jupiter.api.Test;
 
@@ -63,5 +64,24 @@ class ValueTest {
         IDictionary<StringValue, Integer> dict = new MyDictionary<>();
         dict.put(new StringValue("f"), 1);
         assertEquals(1, dict.lookup(new StringValue("f")));
+    }    @Test
+    void refValueHasARefTypeOfItsLocationType() {
+        assertEquals(new RefType(new IntType()), new RefValue(1, new IntType()).getType());
+        assertEquals(new RefType(new RefType(new IntType())),
+                new RefValue(2, new RefType(new IntType())).getType());
     }
+
+    @Test
+    void refValuesWithTheSameAddressAndLocationTypeAreEqual() {
+        assertEquals(new RefValue(1, new IntType()), new RefValue(1, new IntType()));
+        assertNotEquals(new RefValue(1, new IntType()), new RefValue(2, new IntType()));
+        assertNotEquals(new RefValue(1, new IntType()), new RefValue(1, new BoolType()));
+    }
+
+    @Test
+    void refValueToStringShowsTheAddressAndTheLocationType() {
+        assertEquals("(1, int)", new RefValue(1, new IntType()).toString());
+        assertEquals("(2, Ref(int))", new RefValue(2, new RefType(new IntType())).toString());
+    }
+
 }
