@@ -4,26 +4,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/ControllerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/PrgStateTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ArithExpTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/LogicExpTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ValueExpTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/VarExpTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/AssignStmtTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/CompStmtTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/IfStmtTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/NopStmtTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/PrintStmtTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/VarDeclStmtTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/repository/RepositoryTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/view/TextMenuTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Created heap and did tests">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/TestUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/TestUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/type/TypeTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/type/TypeTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/value/ValueTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/value/ValueTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ArithExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ArithExp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/IExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/IExp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/LogicExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/LogicExp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/RelationalExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/RelationalExp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ValueExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ValueExp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/VarExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/VarExp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/AssignStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/AssignStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CloseRFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CloseRFileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/IfStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/IfStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/OpenRFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/OpenRFileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/PrintStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/PrintStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/ReadFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/ReadFileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ArithExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ArithExpTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/LogicExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/LogicExpTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/RelationalExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/RelationalExpTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ValueExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ValueExpTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/VarExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/VarExpTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +62,21 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "raresmoldo"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/raresmoldo/map-toy-interpreter.git",
+    "accountId": "5a6bd3b4-d0ad-42e3-8e33-7bb81ac44a3c"
+  }
+}]]></component>
+  <component name="NamedScopeManager">
+    <scope name="tests" pattern="" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5,
   &quot;fromUser&quot;: false
@@ -72,32 +86,52 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.toy-interpreter [:app:interpreter.App.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.toy-interpreter [:app:interpreter.Main.main()].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/rares/facultate/map/toy-interpreter&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.toy-interpreter [:app:interpreter.App.main()].executor": "Run",
+    "Gradle.toy-interpreter [:app:interpreter.Main.main()].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/rares/facultate/map/toy-interpreter/app/src/test",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/app" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="interpreter.Main" />
+      <module name="toy-interpreter.app.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="interpreter.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Main" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -120,6 +154,9 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.in" />
+  </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
       <map>
@@ -130,5 +167,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="added ref" />
+    <MESSAGE value="Created heap and did tests" />
+    <option name="LAST_COMMIT_MESSAGE" value="Created heap and did tests" />
   </component>
 </project>

@@ -10,6 +10,7 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import interpreter.model.adt.MyHeap;
 
 class VarExpTest {
     private IDictionary<String, IValue> symTable;
@@ -22,12 +23,12 @@ class VarExpTest {
     @Test
     void returnsTheValueOfADefinedVariable() throws MyException {
         symTable.put("a", new IntValue(2));
-        assertEquals(new IntValue(2), new VarExp("a").eval(symTable));
+        assertEquals(new IntValue(2), new VarExp("a").eval(symTable, new MyHeap()));
     }
 
     @Test
     void undefinedVariableThrows() {
-        var ex = assertThrows(ExpressionException.class, () -> new VarExp("x").eval(symTable));
+        var ex = assertThrows(ExpressionException.class, () -> new VarExp("x").eval(symTable, new MyHeap()));
         assertEquals("variable x is not defined", ex.getMessage());
     }
 

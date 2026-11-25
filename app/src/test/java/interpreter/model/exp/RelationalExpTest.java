@@ -11,6 +11,7 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import interpreter.model.adt.MyHeap;
 
 class RelationalExpTest {
     private IDictionary<String, IValue> symTable;
@@ -23,7 +24,7 @@ class RelationalExpTest {
     private static IExp num(int n) { return new ValueExp(new IntValue(n)); }
 
     private IValue eval(RelOp op, int a, int b) throws MyException {
-        return new RelationalExp(op, num(a), num(b)).eval(symTable);
+        return new RelationalExp(op, num(a), num(b)).eval(symTable, new MyHeap());
     }
 
     private static final BoolValue TRUE = new BoolValue(true);
@@ -72,14 +73,14 @@ class RelationalExpTest {
     @Test
     void firstOperandNotAnIntegerThrows() {
         IExp e = new RelationalExp(RelOp.LT, new ValueExp(new BoolValue(true)), num(1));
-        var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable));
+        var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable, new MyHeap()));
         assertEquals("first operand is not an integer", ex.getMessage());
     }
 
     @Test
     void secondOperandNotAnIntegerThrows() {
         IExp e = new RelationalExp(RelOp.LT, num(1), new ValueExp(new BoolValue(true)));
-        var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable));
+        var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable, new MyHeap()));
         assertEquals("second operand is not an integer", ex.getMessage());
     }
 
@@ -88,7 +89,7 @@ class RelationalExpTest {
         symTable.put("a", new IntValue(5));
         symTable.put("b", new IntValue(7));
         IExp e = new RelationalExp(RelOp.LT, new VarExp("a"), new VarExp("b"));
-        assertEquals(TRUE, e.eval(symTable));
+        assertEquals(TRUE, e.eval(symTable, new MyHeap()));
     }
 
     @Test
