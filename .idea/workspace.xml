@@ -4,26 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Created heap and did tests">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ArithExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ArithExp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/IExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/IExp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/LogicExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/LogicExp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/RelationalExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/RelationalExp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ValueExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/ValueExp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/VarExp.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/exp/VarExp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/AssignStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/AssignStmt.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CloseRFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CloseRFileStmt.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/IfStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/IfStmt.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/OpenRFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/OpenRFileStmt.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/PrintStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/PrintStmt.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/ReadFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/ReadFileStmt.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ArithExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ArithExpTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/LogicExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/LogicExpTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/RelationalExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/RelationalExpTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ValueExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/ValueExpTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/VarExpTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/exp/VarExpTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="changed exppressions and statements to use heaps" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -171,6 +152,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="added ref" />
     <MESSAGE value="Created heap and did tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="Created heap and did tests" />
+    <MESSAGE value="changed exppressions and statements to use heaps" />
+    <option name="LAST_COMMIT_MESSAGE" value="changed exppressions and statements to use heaps" />
   </component>
 </project>
