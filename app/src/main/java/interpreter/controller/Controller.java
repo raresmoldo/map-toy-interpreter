@@ -22,7 +22,7 @@ public class Controller {
         this.output = output;
     }
 
-    /** Rule S7: executes the statement on top of the ExeStack (one of S1-S6, S8-S10). */
+    /** Rule S7: executes the statement on top of the ExeStack. */
     public PrgState oneStep(PrgState state) throws MyException {
         var stack = state.getExeStack();
         if (stack.isEmpty()) throw new StatementException("execution stack is empty");
@@ -30,17 +30,27 @@ public class Controller {
         return crtStmt.execute(state);
     }
 
-    /** Logs and displays the initial state and the state after every step. */
+    /** Removes the heap locations that the program can no longer reach. */
+    private void collectGarbage(PrgState prg) {
+        prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(
+                GarbageCollector.getAddrFromSymTable(prg.getSymTable().toMap().values()),
+                prg.getHeap().getContent()));
+    }
+
+    /** Logs the state before and after the garbage collection that follows every step. */
     public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
         repo.logPrgStateExec();
         display(prg);
         while (!prg.getExeStack().isEmpty()) {
             oneStep(prg);
-            repo.logPrgStateExec();
+            repo.logPrgStateExec();   // after the step, before the collection
+            collectGarbage(prg);
+            repo.logPrgStateExec();   // after the collection
             display(prg);
         }
     }
+
 
     private void display(PrgState state) {
         if (displayFlag) {

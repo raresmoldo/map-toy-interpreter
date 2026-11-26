@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Wrote Heap statement and expression">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/WhileStmt.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/WhileStmt.java" afterDir="false" />
+    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Examples">
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/GarbageCollector.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/GarbageCollectorTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/Controller.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/ControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/ControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/PrgStateTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/PrgStateTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -157,6 +161,8 @@
     <MESSAGE value="Created heap and did tests" />
     <MESSAGE value="changed exppressions and statements to use heaps" />
     <MESSAGE value="Wrote Heap statement and expression" />
-    <option name="LAST_COMMIT_MESSAGE" value="Wrote Heap statement and expression" />
+    <MESSAGE value="Wrote while statement" />
+    <MESSAGE value="Examples" />
+    <option name="LAST_COMMIT_MESSAGE" value="Examples" />
   </component>
 </project>
