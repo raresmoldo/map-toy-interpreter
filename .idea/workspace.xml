@@ -4,13 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Examples">
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/GarbageCollector.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/GarbageCollectorTest.java" afterDir="false" />
+    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Making IStmt.execute return Optional&lt;PrgState&gt;">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/ControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/controller/ControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/PrgStateTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/PrgStateTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/AssignStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/AssignStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CloseRFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CloseRFileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CompStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/CompStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/IfStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/IfStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/NewStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/NewStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/NopStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/NopStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/OpenRFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/OpenRFileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/PrintStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/PrintStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/ReadFileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/ReadFileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/VarDeclStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/VarDeclStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/WhileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/WhileStmt.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/WriteHeapStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/model/stmt/WriteHeapStmt.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -163,6 +170,8 @@
     <MESSAGE value="Wrote Heap statement and expression" />
     <MESSAGE value="Wrote while statement" />
     <MESSAGE value="Examples" />
-    <option name="LAST_COMMIT_MESSAGE" value="Examples" />
+    <MESSAGE value="did GarbageCollector and updated controller for the tests" />
+    <MESSAGE value="Making IStmt.execute return Optional&lt;PrgState&gt;" />
+    <option name="LAST_COMMIT_MESSAGE" value="Making IStmt.execute return Optional&lt;PrgState&gt;" />
   </component>
 </project>
