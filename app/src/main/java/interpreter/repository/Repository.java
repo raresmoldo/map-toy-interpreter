@@ -11,24 +11,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Repository implements IRepository {
-    // a list, because later assignments keep one state per thread
-    private final List<PrgState> states = new ArrayList<>();
-    private final String logFilePath; // new in A3
+    private List<PrgState> states = new ArrayList<>(); // one program state per thread
+    private final String logFilePath;
 
+    /** Only the main program is put here; the other threads are created by fork. */
     public Repository(PrgState initial, String logFilePath) {
         states.add(initial);
         this.logFilePath = logFilePath;
     }
 
+    /** A copy: the controller and the repository never share one list object. */
     @Override
-    public PrgState getCrtPrg() { return states.getFirst(); }
+    public List<PrgState> getPrgList() { return new ArrayList<>(states); }
 
     @Override
-    public void logPrgStateExec() throws MyException {
+    public void setPrgList(List<PrgState> prgList) { states = new ArrayList<>(prgList); }
+
+    @Override
+    public void logPrgStateExec(PrgState state) throws MyException {
         // opened, written and closed at every call (append mode), so nothing is lost on errors
         try (var logFile = new PrintWriter(
                 new BufferedWriter(new FileWriter(logFilePath, true)))) {
-            logFile.println(getCrtPrg().toLogString());
+            logFile.println(state.toLogString());
         } catch (IOException e) {
             throw new RepositoryException("cannot write the log file " + logFilePath
                     + ": " + e.getMessage());

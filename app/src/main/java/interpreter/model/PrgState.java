@@ -1,5 +1,7 @@
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.IList;
@@ -12,6 +14,7 @@ import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
 import java.io.BufferedReader;
+import java.util.Optional;
 import java.util.StringJoiner;
 import java.util.TreeMap;
 
@@ -20,9 +23,14 @@ public class PrgState {
     private IDictionary<String, IValue> symTable;
     private IList<IValue> out;
     private IDictionary<StringValue, BufferedReader> fileTable;
-    private IHeap heap; // new in A4
+    private IHeap heap;
     // statements are immutable records, so storing the same object is safe
     private final IStmt originalProgram;
+
+    private final int id; // new in A5: identifies the thread
+    private static int nextId = 1;
+    // two program states may be created at the same time, by two Java threads
+    private static synchronized int newId() { return nextId++; }
 
     public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable,
                     IList<IValue> out, IDictionary<StringValue, BufferedReader> fileTable,
@@ -33,6 +41,7 @@ public class PrgState {
         this.fileTable = fileTable;
         this.heap = heap;
         this.originalProgram = program;
+        this.id = newId();
         exeStack.push(program);
     }
 
@@ -40,6 +49,18 @@ public class PrgState {
     public static PrgState of(IStmt program) {
         return new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),
                 new MyDictionary<>(), new MyHeap(), program);
+    }
+
+    public int getId() { return id; }
+
+    public boolean isNotCompleted() { return !exeStack.isEmpty(); }
+
+    /** Executes the statement on top of the ExeStack; returns the new thread, if there is one. */
+    public Optional<PrgState> oneStep() throws MyException {
+        if (exeStack.isEmpty())
+            throw new StatementException("program state stack is empty");
+        IStmt crtStmt = exeStack.pop();
+        return crtStmt.execute(this);
     }
 
     public IStack<IStmt> getExeStack() { return exeStack; }
@@ -66,16 +87,18 @@ public class PrgState {
     public String toString() {
         StringJoiner files = new StringJoiner(", ", "{", "}");
         fileTable.toMap().keySet().forEach(f -> files.add(f.toString()));
-        return "ExeStack: " + exeStack + "\n"
+        return "Id: " + id + "\n"
+                + "ExeStack: " + exeStack + "\n"
                 + "SymTable: " + symTable + "\n"
                 + "Out: " + out + "\n"
                 + "FileTable: " + files + "\n"
                 + "Heap: " + heap;
     }
 
-    /** The format of the log file: five sections, one element per line, stack top first. */
+    /** The format of the log file: the id, then five sections, one element per line. */
     public String toLogString() {
         var sb = new StringBuilder();
+        sb.append("Id: ").append(id).append('\n');
         sb.append("ExeStack:\n");
         exeStack.toList().forEach(s -> sb.append(s).append('\n'));
         sb.append("SymTable:\n");

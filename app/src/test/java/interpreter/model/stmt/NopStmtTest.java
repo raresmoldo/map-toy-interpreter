@@ -6,6 +6,7 @@ import interpreter.TestUtil;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.value.IntValue;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class NopStmtTest {
@@ -15,9 +16,9 @@ class NopStmtTest {
         state.getSymTable().put("v", new IntValue(1));
         state.getOut().add(new IntValue(2));
 
-        PrgState result = new NopStmt().execute(state);
+        Optional<PrgState> result = new NopStmt().execute(state);
 
-        assertSame(state, result);
+        assertTrue(result.isEmpty());
         assertTrue(state.getExeStack().isEmpty());
         assertEquals("{v -> 1}", state.getSymTable().toString());
         assertEquals("{2}", state.getOut().toString());
