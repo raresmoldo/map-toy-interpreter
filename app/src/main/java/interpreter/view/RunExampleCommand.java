@@ -29,7 +29,8 @@ public class RunExampleCommand extends Command {
         executed = true;
         try {
             controller.allStep();
-        } catch (MyException e) { // errors the controller cannot solve
+        } catch (MyException | InterruptedException e) { // errors the controller cannot solve
+            if (e instanceof InterruptedException) Thread.currentThread().interrupt();
             out.println("Error: " + e.getMessage());
         }
     }
