@@ -6,15 +6,7 @@ import interpreter.model.exp.RelOp;
 import interpreter.model.exp.RelationalExp;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.exp.VarExp;
-import interpreter.model.stmt.AssignStmt;
-import interpreter.model.stmt.CloseRFileStmt;
-import interpreter.model.stmt.CompStmt;
-import interpreter.model.stmt.IStmt;
-import interpreter.model.stmt.IfStmt;
-import interpreter.model.stmt.OpenRFileStmt;
-import interpreter.model.stmt.PrintStmt;
-import interpreter.model.stmt.ReadFileStmt;
-import interpreter.model.stmt.VarDeclStmt;
+import interpreter.model.stmt.*;
 import interpreter.model.type.BoolType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.StringType;
@@ -22,9 +14,6 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import interpreter.model.exp.ReadHeapExp;
-import interpreter.model.stmt.NewStmt;
-import interpreter.model.stmt.WhileStmt;
-import interpreter.model.stmt.WriteHeapStmt;
 import interpreter.model.type.RefType;
 
 /** The hard-coded example programs, written as trees of objects. */
@@ -127,10 +116,22 @@ public final class Examples {
                                             new AssignStmt("v", new ArithExp(ArithOp.SUB,
                                                     new VarExp("v"), new ValueExp(new IntValue(1)))))),
                                     new PrintStmt(new VarExp("v")))));
-
-    // Ex11 (extra, for the demonstration of the garbage collector):
+    // Ex11: int v; Ref int a; v = 10; new(a, 22);
+    //       fork(wH(a, 30); v = 32; print(v); print(rH(a))); print(v); print(rH(a))
+    public static final IStmt EX11 = new CompStmt(new VarDeclStmt("v", new IntType()),
+            new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
+                    new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(10))),
+                            new CompStmt(new NewStmt("a", new ValueExp(new IntValue(22))),
+                                    new CompStmt(new ForkStmt(
+                                            new CompStmt(new WriteHeapStmt("a", new ValueExp(new IntValue(30))),
+                                                    new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(32))),
+                                                            new CompStmt(new PrintStmt(new VarExp("v")),
+                                                                    new PrintStmt(new ReadHeapExp(new VarExp("a"))))))),
+                                            new CompStmt(new PrintStmt(new VarExp("v")),
+                                                    new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
+    // Ex12 (extra, for the demonstration of the garbage collector):
     // Ref int v; new(v, 20); new(v, 30); print(rH(v))   -- location 1 becomes garbage
-    public static final IStmt EX11 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
+    public static final IStmt EX12 = new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
             new CompStmt(new NewStmt("v", new ValueExp(new IntValue(20))),
                     new CompStmt(new NewStmt("v", new ValueExp(new IntValue(30))),
                             new PrintStmt(new ReadHeapExp(new VarExp("v"))))));

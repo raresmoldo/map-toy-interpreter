@@ -14,7 +14,7 @@ public class Main {
     public static void main(String[] args) {
         List<IStmt> programs = List.of(Examples.EX1, Examples.EX2, Examples.EX3,
                 Examples.EX4, Examples.EX5, Examples.EX6, Examples.EX7,
-                Examples.EX8, Examples.EX9, Examples.EX10, Examples.EX11);
+                Examples.EX8, Examples.EX9, Examples.EX10, Examples.EX11, Examples.EX12);
         TextMenu menu = new TextMenu();
         menu.addCommand(new ExitCommand("0", "exit"));
         for (int i = 0; i < programs.size(); i++) {
