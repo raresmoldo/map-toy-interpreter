@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import interpreter.TestUtil;
 import interpreter.controller.Controller;
-import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.exp.ArithExp;
@@ -34,7 +33,7 @@ class WhileStmtTest {
     }
 
     // int v; v = n; (while (v > 0) (print(v); v = v - 1))
-    private PrgState countDownFrom(int n) throws MyException {
+    private PrgState countDownFrom(int n) throws Exception {
         IStmt loop = new WhileStmt(
                 new RelationalExp(RelOp.GT, new VarExp("v"), new ValueExp(new IntValue(0))),
                 new CompStmt(new PrintStmt(new VarExp("v")),
@@ -47,13 +46,13 @@ class WhileStmtTest {
     }
 
     @Test
-    void aFalseConditionDoesNothing() throws MyException {
+    void aFalseConditionDoesNothing() throws Exception {
         new WhileStmt(new ValueExp(new BoolValue(false)), new NopStmt()).execute(state);
         assertTrue(state.getExeStack().isEmpty());
     }
 
     @Test
-    void aTrueConditionPushesTheLoopAndThenTheBodyOnTop() throws MyException {
+    void aTrueConditionPushesTheLoopAndThenTheBodyOnTop() throws Exception {
         IStmt body = new PrintStmt(new ValueExp(new IntValue(1)));
         WhileStmt loop = new WhileStmt(new ValueExp(new BoolValue(true)), body);
         loop.execute(state);
@@ -70,21 +69,21 @@ class WhileStmtTest {
     }
 
     @Test
-    void theLoopRunsZeroTimes() throws MyException {
+    void theLoopRunsZeroTimes() throws Exception {
         PrgState s = countDownFrom(0);
         assertEquals(0, s.getOut().size());
         assertEquals(new IntValue(0), s.getSymTable().lookup("v"));
     }
 
     @Test
-    void theLoopRunsOnce() throws MyException {
+    void theLoopRunsOnce() throws Exception {
         PrgState s = countDownFrom(1);
         assertEquals("{1}", s.getOut().toString());
         assertEquals(new IntValue(0), s.getSymTable().lookup("v"));
     }
 
     @Test
-    void theLoopRunsSeveralTimes() throws MyException {
+    void theLoopRunsSeveralTimes() throws Exception {
         PrgState s = countDownFrom(4);
         assertEquals("{4, 3, 2, 1}", s.getOut().toString());
         assertEquals(new IntValue(0), s.getSymTable().lookup("v"));
