@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Add the fork statement">
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/Controller.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/interpreter/controller/Controller.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/WhileStmt.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/interpreter/model/stmt/WhileStmt.java" afterDir="false" />
-    </list>
+    <list default="true" id="02ae6edf-e9d2-4040-9440-844707170a1a" name="Changes" comment="Add Ex11 and did the menu" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -165,6 +162,8 @@
     <MESSAGE value="Changed the tests and added new tests" />
     <MESSAGE value="Did Tests for model concurrency" />
     <MESSAGE value="Add the fork statement" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add the fork statement" />
+    <MESSAGE value="Run one step of every thread with an ExecutorService, collect garbage from all SymTables" />
+    <MESSAGE value="Add Ex11 and did the menu" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Ex11 and did the menu" />
   </component>
 </project>
